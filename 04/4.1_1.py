@@ -16,11 +16,27 @@ def check_barcode(gen, target):
         i %= len(gen)
     return True
 
-print(check_barcode("vr", barcodes[1]))
-
 lengths = []
 for index, barcode in enumerate(barcodes):
-    ...
-                
-print(lengths)
+    counter = Counter(barcode)
+    l = 1
+    while True:
+        combs = itertools.combinations_with_replacement(colors, l)
+        found = False
+
+        for comb in combs:
+            perms = itertools.permutations(comb)
+            for perm in perms:
+                if check_barcode(perm, barcode):
+                    print(l, index)
+                    lengths.append(l)
+                    found = True
+                    break
+            if found:
+                break
+        if found:
+            break
+
+        l += 1
+
 print(sum(lengths))
